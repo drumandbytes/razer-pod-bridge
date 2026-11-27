@@ -21,23 +21,15 @@ The firmware runs on a Seeed Studio XIAO nRF52840 Sense. It connects to the pod 
 
 Rotation keeps the active brightness or track mode alive for another second. Duplicate BLE reports are ignored. Fast spins drop steps rather than queueing them, so the dial never keeps moving after you stop.
 
-If the Mac is asleep, any pod input wakes it; that input isn't applied. This needs the Mac to keep USB powered while asleep.
+If the Mac is asleep, any pod input wakes it, and that input isn't applied. The Mac must keep USB powered while asleep.
 
 Volume and brightness move in quarter steps (64 across the full range instead of 16): the bridge holds Shift+Option with each key, the macOS shortcut for fine steps.
 
 The timings and fine steps are constants at the top of `src/main.cpp` (`TAP_WINDOW_MS`, `MODE_HOLD_MS`, `FINE_STEPS`).
 
-## Cross-Platform Support
+## Other operating systems
 
-This firmware is designed primarily for macOS, but it can be easily adapted for other operating systems. If you want to use this firmware on Windows or Linux, you can fork the repository and modify the firmware to send the appropriate lock commands for your operating system.
-
-### Windows
-
-To lock a Windows machine, you would need to modify the firmware to send the `Win+L` combination instead of `Control-Command-Q`.
-
-### Linux
-
-To lock a Linux machine, you would need to modify the firmware to send the `Super+L` combination instead of `Control-Command-Q`.
+The firmware targets macOS. For Windows or Linux, fork it and change the triple-tap lock shortcut from `Control-Command-Q` to `Win+L` (Windows) or `Super+L` (Linux).
 
 ## Hardware
 
@@ -69,13 +61,7 @@ The bond persists across normal resets and power loss. Re-enter pairing mode onl
 
 ## Development
 
-View build output:
-
-```sh
-pio run
-```
-
-View serial output when troubleshooting:
+Watch the serial output when troubleshooting:
 
 ```sh
 pio device monitor --baud 115200
