@@ -7,9 +7,12 @@ on:
 
 jobs:
   auto-merge:
+    # The org default token is read-only.
     permissions:
       contents: write
       pull-requests: write
+    # Not gated on workflow_run.event: Dependabot branches run CI as 'push'.
+    # The reusable workflow's author check is the real gate.
     if: >-
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.actor.login == 'dependabot[bot]'
